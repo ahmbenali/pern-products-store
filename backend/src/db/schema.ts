@@ -31,17 +31,18 @@ const products = pgTable('products', {
 const comments = pgTable('comments', {
   id: uuid('id').defaultRandom().primaryKey(),
   content: text('content').notNull(),
-  productId: uuid('product_id')
-    .notNull()
-    .references(() => products.id, { onDelete: 'cascade' }),
   userId: text('user_id')
     .notNull()
     .references(() => users.id, { onDelete: 'cascade' }),
+  productId: uuid('product_id')
+    .notNull()
+    .references(() => products.id, { onDelete: 'cascade' }),
   createdAt: timestamp('created_at', { mode: 'date' }).notNull().defaultNow(),
 })
 
 // define the relationships
 // every user can have many products and many comments
+
 const usersRelations = relations(users, ({ many }) => ({
   products: many(products),
   comments: many(comments),

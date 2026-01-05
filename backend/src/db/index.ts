@@ -10,6 +10,7 @@ if (!databaseUrl) throw new Error('Missing DATABASE_URL environment variable')
 // init PostgreSQL connection pool
 const pool = new Pool({
   connectionString: databaseUrl,
+  max: 10, // default is 10
 })
 
 // log when first connection is established
